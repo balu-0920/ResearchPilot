@@ -16,11 +16,12 @@ Principles: the agent is **controlled** (a fixed tool set, hard limits, project 
 ## 2. Features
 
 - JWT auth (bcrypt), projects, sessions, stored conversation history, strict per-user ownership checks.
-- Document RAG: upload, extraction, chunking, local embeddings, MongoDB Atlas Vector Search.
+- Document RAG: upload (PDF, DOCX, TXT, Markdown; optional OCR), duplicate detection, structure-aware chunking, local embeddings, MongoDB Atlas Vector Search.
+- **Advanced retrieval:** independent dense and BM25 retrievers, hybrid fusion (RRF / linear), optional cross-encoder reranking and query transformation, near-duplicate removal, safe fallbacks, re-embedding script (see [`docs/RETRIEVAL_UPGRADE.md`](docs/RETRIEVAL_UPGRADE.md)).
 - Web research: Tavily or Serper search, SSRF-guarded page fetching, readable-text extraction.
 - LangGraph workflow and a controlled agent (document_search, web_search, web_fetch, evidence_compare, source_verify).
 - Typed citations (document chunk / web URL), final validation, safe "insufficient evidence" answers.
-- Evaluation harness with 20 RAG cases and 15 agent cases, deterministic metrics, `/evaluation` page.
+- Evaluation harness: 20 RAG cases, 15 agent cases and a 36-question retrieval benchmark (7 configurations, P@K/R@K/MAP/MRR/nDCG/latency), deterministic metrics, `/evaluation` page.
 - Guardrails (prompt-injection defence, input and output validation), rate limiting, structured JSON logging with request ids.
 - Project analytics, Research Activity UI, central frontend error handling, `/health` and `/health/ready`.
 - Docker Compose (Atlas by default, optional local Mongo profile).
@@ -40,7 +41,8 @@ flowchart TD
     AG --> T3[web_fetch]
     AG --> T4[evidence_compare]
     AG --> T5[source_verify]
-    T1 --> VS[(MongoDB Atlas Vector Search)]
+    T1 --> RE[Retrieval engine: dense + BM25 + RRF + optional rerank]
+    RE --> VS[(MongoDB Atlas: vector search + chunk text)]
     T2 --> WS[Tavily / Serper]
     T3 --> PG[Public web pages via SSRF guard]
     ORCH --> GR[Guardrails: sanitize untrusted text, validate output, citations]
@@ -66,7 +68,7 @@ flowchart LR
 
 Frontend: Next.js 15, React 19, TypeScript, Tailwind 4. Backend: FastAPI, Pydantic v2, PyMongo. Database and vector search: MongoDB Atlas. Embeddings: `BAAI/bge-small-en-v1.5` (sentence-transformers, local, CPU). LLM: LangChain `ChatAnthropic` / `ChatOpenAI` (any OpenAI-compatible API). Orchestration: LangGraph. Tests: pytest, mongomock, Playwright (E2E scripts used during development). No Redis, Kafka, Kubernetes or second database.
 
-Phase 7 added **no new runtime dependencies**.
+The retrieval upgrade added **no new runtime dependencies** (BM25 is implemented in-process; the optional reranker uses `sentence-transformers`, already installed; OCR is opt-in and needs the Tesseract binary).
 
 ## 5. RAG pipeline
 
@@ -168,12 +170,13 @@ ResearchPilot/
 ├── docker-compose.dev.yml      # hot-reload overrides
 ├── .env.example
 ├── docs/PHASES.md              # per-phase notes (Phases 1–6)
+├── docs/RETRIEVAL_UPGRADE.md   # retrieval architecture, evaluation, results, not-run list
 ├── backend/
-│   ├── Dockerfile  requirements*.txt  sample_data/  scripts/benchmark.py
+│   ├── Dockerfile  requirements*.txt  sample_data/  scripts/{benchmark,reembed}.py
 │   ├── app/
 │   │   ├── main.py  api/{dependencies.py, routes/}  core/{config,logging,telemetry,middleware,security}.py
 │   │   ├── db/mongo.py  schemas/  models/
-│   │   └── services/{agents,graph,rag,web,research,llm,documents,projects,sessions,messages,auth,
+│   │   └── services/{agents,graph,rag,retrieval,web,research,llm,documents,projects,sessions,messages,auth,
 │   │                 guardrails,analytics,evaluation,cache.py}
 │   └── tests/
 └── frontend/                   # Next.js app: app/, components/{workspace,evaluation,layout}, lib/api.ts
@@ -205,6 +208,34 @@ cd frontend && npm ci && npm run dev                               # http://loca
 ```
 
 API docs: http://localhost:8000/docs · liveness: `/health` · readiness: `/health/ready`.
+
+### Windows (PowerShell) quick start
+
+```powershell
+cd ResearchPilot\backend
+python -m venv .venv ; .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy ..\.env.example .env        # then edit: MONGODB_URI, JWT_SECRET (python -c "import secrets; print(secrets.token_hex(32))"), LLM_*
+uvicorn app.main:create_app --factory --reload --port 8000     # note --factory
+# second terminal
+cd ResearchPilot\frontend ; npm install ; npm run dev
+```
+
+The frontend reads `NEXT_PUBLIC_API_URL` from `frontend\.env.local` (`http://localhost:8000`). The `.env` files are never part of a ZIP or the repository; copy yours across when you move the project.
+
+### Common commands
+
+| What | Where | Command |
+|---|---|---|
+| Backend tests | `backend` | `pip install -r requirements-test.txt` then `python -m pytest -q` |
+| Offline evaluation (RAG, agent, retrieval) | `backend` | `python -m app.services.evaluation.cli --mode offline --only all` |
+| Live retrieval evaluation | `backend` | `python -m app.services.evaluation.cli --mode live --only retrieval --user-email you@example.com` |
+| Re-embed after changing the embedding model | `backend` | `python -m scripts.reembed --all --dry-run`, then without `--dry-run` |
+| Frontend checks | `frontend` | `npx tsc --noEmit` and `npm run build` |
+
+### Switching retrieval features on
+
+Add to `.env` and restart: `RETRIEVAL_MODE=hybrid` (or `bm25`), `RERANK_ENABLED=true`, `QUERY_EXPANSION=true`, `QUERY_MULTI=true`, `CHUNKING_STRATEGY=structure` (new uploads only), `OCR_ENABLED=true`. All are off by default; measure with the live retrieval evaluation first.
 
 ## 16. Docker setup
 
