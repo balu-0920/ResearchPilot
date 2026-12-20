@@ -1,0 +1,9 @@
+Artificial Intelligence: A Short Overview
+
+Artificial intelligence is the field of computer science concerned with building systems that perform tasks normally associated with human intelligence, such as perception, reasoning, learning and decision making. The term was coined in 1955 for the Dartmouth workshop held in the summer of 1956, which is often treated as the birth of the discipline.
+
+Early research focused on symbolic reasoning, where programmers encoded rules and logic by hand. These expert systems worked well in narrow domains but were brittle and expensive to maintain. Interest cooled during periods known as AI winters, when funding fell because results had not matched expectations.
+
+Modern progress is driven mainly by machine learning, in which systems learn patterns from data instead of following hand-written rules. Deep learning, which uses neural networks with many layers, achieved breakthroughs in image recognition, speech recognition and language processing during the 2010s. Three ingredients made this possible: large datasets, powerful graphics processors, and improved training techniques.
+
+Today AI is applied in medicine, logistics, finance and science. Researchers also study its risks, including bias in training data, lack of transparency, and the need for human oversight of high-stakes decisions.

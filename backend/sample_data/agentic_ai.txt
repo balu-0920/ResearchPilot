@@ -1,0 +1,9 @@
+Agentic AI
+
+Agentic AI describes systems in which a language model does more than answer a single prompt: it pursues a goal by planning steps, calling tools and acting on the results. An agent typically runs in a loop. It observes the current state, decides on an action, executes it through a tool such as a search engine or a database, and then reads the outcome before deciding what to do next.
+
+Common building blocks include planning, memory, tool use and reflection. Planning breaks a large goal into smaller tasks. Memory stores earlier observations so the agent does not repeat itself. Tool use connects the model to calculators, code interpreters and external services. Reflection lets the agent critique its own output and retry.
+
+Multi-agent designs assign different roles to separate agents, for example a researcher, a writer and a reviewer, and coordinate them with an orchestrator. Such workflows can handle complex tasks but are harder to debug and cost more because they make many model calls.
+
+Because agents can take actions with real side effects, guardrails matter: limiting which tools they may call, requiring human approval for risky steps, and logging every action for later review.

@@ -1,0 +1,4 @@
+# Everything the test-suite needs WITHOUT the heavy ML stack (tests use a fake embedder).
+-r requirements-base.txt
+pytest>=8.0
+mongomock>=4.2

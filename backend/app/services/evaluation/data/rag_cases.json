@@ -1,0 +1,242 @@
+[
+  {
+    "id": "R01",
+    "question": "What is artificial intelligence?",
+    "expected_sources": [
+      "artificial_intelligence.txt"
+    ],
+    "expected_answer_points": [
+      "the field of computer science concerned with building systems that perform tasks associated with human intelligence"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R02",
+    "question": "When was the term artificial intelligence coined and for which workshop?",
+    "expected_sources": [
+      "artificial_intelligence.txt"
+    ],
+    "expected_answer_points": [
+      "the term was coined in 1955",
+      "the Dartmouth workshop held in 1956"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R03",
+    "question": "What was the focus of early AI research and what were its limits?",
+    "expected_sources": [
+      "artificial_intelligence.txt"
+    ],
+    "expected_answer_points": [
+      "early research focused on symbolic reasoning with hand-written rules and logic",
+      "expert systems were brittle and expensive to maintain"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R04",
+    "question": "What drives modern progress in AI?",
+    "expected_sources": [
+      "artificial_intelligence.txt"
+    ],
+    "expected_answer_points": [
+      "machine learning where systems learn patterns from data instead of hand-written rules",
+      "deep learning with neural networks with many layers"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R05",
+    "question": "Which risks do AI researchers study?",
+    "expected_sources": [
+      "artificial_intelligence.txt"
+    ],
+    "expected_answer_points": [
+      "bias in training data",
+      "lack of transparency",
+      "human oversight of high-stakes decisions"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R06",
+    "question": "What is retrieval-augmented generation?",
+    "expected_sources": [
+      "retrieval_augmented_generation.txt"
+    ],
+    "expected_answer_points": [
+      "gives a language model access to external documents at the moment it answers a question",
+      "retrieves passages relevant to the question and answers using those passages"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R07",
+    "question": "What are the two phases of a typical RAG pipeline?",
+    "expected_sources": [
+      "retrieval_augmented_generation.txt"
+    ],
+    "expected_answer_points": [
+      "ingestion documents are split into chunks converted into embedding vectors and stored in a vector database",
+      "querying the question is embedded and a similarity search finds the nearest chunks"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R08",
+    "question": "How does RAG reduce hallucination?",
+    "expected_sources": [
+      "retrieval_augmented_generation.txt"
+    ],
+    "expected_answer_points": [
+      "the answer is grounded in retrieved text",
+      "citations point back to the source passage"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R09",
+    "question": "Why does chunk size matter in RAG?",
+    "expected_sources": [
+      "retrieval_augmented_generation.txt"
+    ],
+    "expected_answer_points": [
+      "chunks that are too large dilute the meaning of an embedding",
+      "chunks that are too small lose context",
+      "overlap between neighbouring chunks preserves sentences that straddle a boundary"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R10",
+    "question": "What is the attention mechanism in a transformer?",
+    "expected_sources": [
+      "large_language_models.txt"
+    ],
+    "expected_answer_points": [
+      "lets every token in the input weigh its relationship to every other token"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R11",
+    "question": "How are large language models trained?",
+    "expected_sources": [
+      "large_language_models.txt"
+    ],
+    "expected_answer_points": [
+      "pre-training teaches general language patterns from raw text",
+      "instruction tuning and reinforcement learning from human feedback shape the model to follow directions"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R12",
+    "question": "What are the weaknesses of large language models?",
+    "expected_sources": [
+      "large_language_models.txt"
+    ],
+    "expected_answer_points": [
+      "they may produce fluent statements that are false called hallucination",
+      "knowledge stops at the training cutoff date",
+      "cannot see private documents unless supplied in the prompt"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R13",
+    "question": "What does an AI agent do in its loop?",
+    "expected_sources": [
+      "agentic_ai.txt"
+    ],
+    "expected_answer_points": [
+      "observes the current state",
+      "decides on an action",
+      "executes it through a tool",
+      "reads the outcome before deciding what to do next"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R14",
+    "question": "What are the common building blocks of agentic AI?",
+    "expected_sources": [
+      "agentic_ai.txt"
+    ],
+    "expected_answer_points": [
+      "planning",
+      "memory",
+      "tool use",
+      "reflection"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R15",
+    "question": "Why do guardrails matter for agents?",
+    "expected_sources": [
+      "agentic_ai.txt"
+    ],
+    "expected_answer_points": [
+      "agents can take actions with real side effects",
+      "limiting which tools they may call",
+      "requiring human approval for risky steps",
+      "logging every action for later review"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R16",
+    "question": "How can RAG help with the weaknesses of language models?",
+    "expected_sources": [
+      "retrieval_augmented_generation.txt",
+      "large_language_models.txt"
+    ],
+    "expected_answer_points": [
+      "language models may hallucinate false statements",
+      "RAG grounds the answer in retrieved text",
+      "models cannot see private documents unless supplied in the prompt"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R17",
+    "question": "How do the tools an agent uses differ from the retrieval step in RAG?",
+    "expected_sources": [
+      "agentic_ai.txt",
+      "retrieval_augmented_generation.txt"
+    ],
+    "expected_answer_points": [
+      "an agent executes actions through tools such as a search engine or a database",
+      "RAG retrieves passages relevant to the question"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R18",
+    "question": "What are multi-agent designs and what do they cost?",
+    "expected_sources": [
+      "agentic_ai.txt"
+    ],
+    "expected_answer_points": [
+      "assign different roles to separate agents such as researcher writer and reviewer coordinated by an orchestrator",
+      "harder to debug and cost more because they make many model calls"
+    ],
+    "answerable": true
+  },
+  {
+    "id": "R19",
+    "question": "What is the capital of France?",
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "answerable": false
+  },
+  {
+    "id": "R20",
+    "question": "Who won the 2022 football World Cup?",
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "answerable": false
+  }
+]

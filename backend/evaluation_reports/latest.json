@@ -1,0 +1,2114 @@
+{
+  "generated_at": "2026-12-20T08:42:08+00:00",
+  "notice": "INTERNAL BENCHMARK. Small hand-written datasets, scored with deterministic token-overlap heuristics. Use it to compare two configurations or to catch regressions; do not read it as a measure of absolute answer quality or as scientifically exact.",
+  "environment": {
+    "mode": "offline",
+    "embedder": "hashing bag-of-words (test double)",
+    "llm": "scripted stand-in (test double)",
+    "web": "scripted fixtures (test double)",
+    "vector_search": "mongomock + Atlas emulator"
+  },
+  "caveats": [
+    "The datasets are small (about 20 RAG questions and 15 agent cases); differences of a few percent are noise.",
+    "OFFLINE RUN: embeddings are a deterministic hashing bag-of-words, the 'LLM' is a scripted stand-in and the web is a scripted fixture. These numbers prove the evaluation harness and the pipeline wiring work; they say nothing about the quality of a real model."
+  ],
+  "rag": {
+    "questions": 20,
+    "answerable": 18,
+    "unanswerable": 2,
+    "top_k": 5,
+    "metrics": {
+      "retrieval_precision": {
+        "mean": 0.4111,
+        "n": 18
+      },
+      "source_recall": {
+        "mean": 1.0,
+        "n": 18
+      },
+      "context_relevance": {
+        "mean": 0.2889,
+        "n": 18
+      },
+      "context_recall": {
+        "mean": 1.0,
+        "n": 18
+      },
+      "faithfulness": {
+        "mean": 0.9722,
+        "n": 18
+      },
+      "answer_relevance": {
+        "mean": 0.3696,
+        "n": 18
+      },
+      "answer_correctness": {
+        "mean": 0.0,
+        "n": 18
+      },
+      "citation_accuracy": {
+        "mean": 1.0,
+        "n": 18
+      },
+      "citation_completeness": {
+        "mean": 0.7778,
+        "n": 18
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "n": 18
+      },
+      "abstention_accuracy": {
+        "mean": 0.0,
+        "n": 2
+      }
+    },
+    "avg_retrieval_ms": 5.53,
+    "errors": 0,
+    "cases": [
+      {
+        "id": "R01",
+        "question": "What is artificial intelligence?",
+        "answerable": true,
+        "retrieval_ms": 5.4,
+        "retrieved_files": [
+          "artificial_intelligence.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R02",
+        "question": "When was the term artificial intelligence coined and for which workshop?",
+        "answerable": true,
+        "retrieval_ms": 6.9,
+        "retrieved_files": [
+          "artificial_intelligence.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "large_language_models.txt",
+          "agentic_ai.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.4,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R03",
+        "question": "What was the focus of early AI research and what were its limits?",
+        "answerable": true,
+        "retrieval_ms": 5.5,
+        "retrieved_files": [
+          "artificial_intelligence.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.4,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.0,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R04",
+        "question": "What drives modern progress in AI?",
+        "answerable": true,
+        "retrieval_ms": 5.5,
+        "retrieved_files": [
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "retrieval_augmented_generation.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.25,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 0.5,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R05",
+        "question": "Which risks do AI researchers study?",
+        "answerable": true,
+        "retrieval_ms": 5.0,
+        "retrieved_files": [
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 0.5,
+        "answer_relevance": 0.25,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 0.5,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R06",
+        "question": "What is retrieval-augmented generation?",
+        "answerable": true,
+        "retrieval_ms": 5.7,
+        "retrieved_files": [
+          "retrieval_augmented_generation.txt",
+          "retrieval_augmented_generation.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.4,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R07",
+        "question": "What are the two phases of a typical RAG pipeline?",
+        "answerable": true,
+        "retrieval_ms": 4.9,
+        "retrieved_files": [
+          "retrieval_augmented_generation.txt",
+          "retrieval_augmented_generation.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.4,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.2,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R08",
+        "question": "How does RAG reduce hallucination?",
+        "answerable": true,
+        "retrieval_ms": 4.7,
+        "retrieved_files": [
+          "retrieval_augmented_generation.txt",
+          "retrieval_augmented_generation.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.3333,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R09",
+        "question": "Why does chunk size matter in RAG?",
+        "answerable": true,
+        "retrieval_ms": 4.7,
+        "retrieved_files": [
+          "retrieval_augmented_generation.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "retrieval_augmented_generation.txt",
+          "artificial_intelligence.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.25,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R10",
+        "question": "What is the attention mechanism in a transformer?",
+        "answerable": true,
+        "retrieval_ms": 4.4,
+        "retrieved_files": [
+          "large_language_models.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt"
+        ],
+        "retrieval_precision": 0.2,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.0,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R11",
+        "question": "How are large language models trained?",
+        "answerable": true,
+        "retrieval_ms": 4.4,
+        "retrieved_files": [
+          "large_language_models.txt",
+          "large_language_models.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 1.0,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R12",
+        "question": "What are the weaknesses of large language models?",
+        "answerable": true,
+        "retrieval_ms": 6.8,
+        "retrieved_files": [
+          "large_language_models.txt",
+          "large_language_models.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.75,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R13",
+        "question": "What does an AI agent do in its loop?",
+        "answerable": true,
+        "retrieval_ms": 4.3,
+        "retrieved_files": [
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.3333,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R14",
+        "question": "What are the common building blocks of agentic AI?",
+        "answerable": true,
+        "retrieval_ms": 7.3,
+        "retrieved_files": [
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "retrieval_augmented_generation.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.4,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.4,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R15",
+        "question": "Why do guardrails matter for agents?",
+        "answerable": true,
+        "retrieval_ms": 5.1,
+        "retrieved_files": [
+          "agentic_ai.txt",
+          "retrieval_augmented_generation.txt",
+          "retrieval_augmented_generation.txt",
+          "artificial_intelligence.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.2,
+        "source_recall": 1.0,
+        "context_relevance": 0.4,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.0,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 0.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R16",
+        "question": "How can RAG help with the weaknesses of language models?",
+        "answerable": true,
+        "retrieval_ms": 7.2,
+        "retrieved_files": [
+          "large_language_models.txt",
+          "large_language_models.txt",
+          "retrieval_augmented_generation.txt",
+          "artificial_intelligence.txt",
+          "agentic_ai.txt"
+        ],
+        "retrieval_precision": 0.6,
+        "source_recall": 1.0,
+        "context_relevance": 0.4,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.2,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 0.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R17",
+        "question": "How do the tools an agent uses differ from the retrieval step in RAG?",
+        "answerable": true,
+        "retrieval_ms": 7.0,
+        "retrieved_files": [
+          "retrieval_augmented_generation.txt",
+          "retrieval_augmented_generation.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.8,
+        "source_recall": 1.0,
+        "context_relevance": 0.6,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.2857,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 1.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R18",
+        "question": "What are multi-agent designs and what do they cost?",
+        "answerable": true,
+        "retrieval_ms": 3.9,
+        "retrieved_files": [
+          "agentic_ai.txt",
+          "large_language_models.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt",
+          "large_language_models.txt"
+        ],
+        "retrieval_precision": 0.4,
+        "source_recall": 1.0,
+        "context_relevance": 0.2,
+        "context_recall": 1.0,
+        "answered_from_documents": true,
+        "faithfulness": 1.0,
+        "answer_relevance": 0.0,
+        "answer_correctness": 0.0,
+        "citation_accuracy": 1.0,
+        "citation_completeness": 0.0,
+        "citation_validity": 1.0,
+        "sources_cited": 1
+      },
+      {
+        "id": "R19",
+        "question": "What is the capital of France?",
+        "answerable": false,
+        "retrieval_ms": 7.9,
+        "retrieved_files": [
+          "artificial_intelligence.txt",
+          "large_language_models.txt",
+          "agentic_ai.txt",
+          "agentic_ai.txt",
+          "artificial_intelligence.txt"
+        ],
+        "answered_from_documents": true,
+        "abstention_correct": false
+      },
+      {
+        "id": "R20",
+        "question": "Who won the 2022 football World Cup?",
+        "answerable": false,
+        "retrieval_ms": 4.0,
+        "retrieved_files": [
+          "artificial_intelligence.txt",
+          "retrieval_augmented_generation.txt",
+          "large_language_models.txt",
+          "large_language_models.txt",
+          "retrieval_augmented_generation.txt"
+        ],
+        "answered_from_documents": true,
+        "abstention_correct": false
+      }
+    ]
+  },
+  "agent": {
+    "cases": 15,
+    "metrics": {
+      "tool_selection_accuracy": {
+        "mean": 1.0,
+        "n": 15
+      },
+      "completion_rate": {
+        "mean": 1.0,
+        "n": 15
+      },
+      "verification_success": {
+        "mean": 0.5,
+        "n": 2
+      },
+      "avg_tool_calls": {
+        "mean": 4,
+        "n": 15
+      },
+      "avg_iterations": {
+        "mean": 5,
+        "n": 15
+      },
+      "avg_unnecessary_tool_calls": {
+        "mean": 0,
+        "n": 15
+      },
+      "source_quality": {
+        "mean": 0.9667,
+        "n": 15
+      },
+      "answer_quality": {
+        "mean": 0.0,
+        "n": 4
+      },
+      "avg_duration_ms": {
+        "mean": 66.9333,
+        "n": 15
+      }
+    },
+    "by_category": {
+      "documents_only": {
+        "cases": 5,
+        "tool_selection_correct": 5,
+        "completed": 5
+      },
+      "web_only": {
+        "cases": 4,
+        "tool_selection_correct": 4,
+        "completed": 4
+      },
+      "combined": {
+        "cases": 4,
+        "tool_selection_correct": 4,
+        "completed": 4
+      },
+      "failure_fallback": {
+        "cases": 1,
+        "tool_selection_correct": 1,
+        "completed": 1
+      },
+      "out_of_corpus": {
+        "cases": 1,
+        "tool_selection_correct": 1,
+        "completed": 1
+      }
+    },
+    "cases_detail": [
+      {
+        "id": "A01",
+        "question": "What does my uploaded document say about guardrails for agents?",
+        "category": "documents_only",
+        "tools_used": [
+          "document_search",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 4,
+        "tool_calls": 3,
+        "llm_calls": 1,
+        "duration_ms": 68,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 1.0,
+        "answer_quality": 0.0
+      },
+      {
+        "id": "A02",
+        "question": "What are the building blocks of agentic AI according to my documents?",
+        "category": "documents_only",
+        "tools_used": [
+          "document_search",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 4,
+        "tool_calls": 3,
+        "llm_calls": 1,
+        "duration_ms": 76,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 1.0,
+        "answer_quality": 0.0
+      },
+      {
+        "id": "A03",
+        "question": "According to my file, how does RAG reduce hallucination?",
+        "category": "documents_only",
+        "tools_used": [
+          "document_search",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 4,
+        "tool_calls": 3,
+        "llm_calls": 1,
+        "duration_ms": 52,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 1.0,
+        "answer_quality": 0.0
+      },
+      {
+        "id": "A04",
+        "question": "What does the uploaded paper say about the context window of a language model?",
+        "category": "documents_only",
+        "tools_used": [
+          "document_search",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 4,
+        "tool_calls": 3,
+        "llm_calls": 1,
+        "duration_ms": 54,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 1.0,
+        "answer_quality": 0.0
+      },
+      {
+        "id": "A05",
+        "question": "What is the latest news about retrieval augmented generation?",
+        "category": "web_only",
+        "tools_used": [
+          "web_search",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 5,
+        "tool_calls": 4,
+        "llm_calls": 1,
+        "duration_ms": 65,
+        "sources": 1,
+        "warnings": 1,
+        "source_quality": 1.0
+      },
+      {
+        "id": "A06",
+        "question": "What are the recent developments in retrieval augmented generation?",
+        "category": "web_only",
+        "tools_used": [
+          "web_search",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 5,
+        "tool_calls": 4,
+        "llm_calls": 1,
+        "duration_ms": 69,
+        "sources": 1,
+        "warnings": 1,
+        "source_quality": 1.0
+      },
+      {
+        "id": "A07",
+        "question": "What are the current limitations of retrieval augmented generation in production?",
+        "category": "web_only",
+        "tools_used": [
+          "web_search",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 5,
+        "tool_calls": 4,
+        "llm_calls": 1,
+        "duration_ms": 51,
+        "sources": 1,
+        "warnings": 1,
+        "source_quality": 1.0
+      },
+      {
+        "id": "A08",
+        "question": "Compare my documents' description of RAG with recent news about it.",
+        "category": "combined",
+        "tools_used": [
+          "document_search",
+          "web_search",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 6,
+        "tool_calls": 5,
+        "llm_calls": 1,
+        "duration_ms": 71,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 1.0
+      },
+      {
+        "id": "A09",
+        "question": "How does the uploaded document's view of retrieval augmented generation compare with the latest guide?",
+        "category": "combined",
+        "tools_used": [
+          "document_search",
+          "web_search",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 6,
+        "tool_calls": 5,
+        "llm_calls": 1,
+        "duration_ms": 78,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 1.0
+      },
+      {
+        "id": "A10",
+        "question": "Check my document's claims about RAG against current sources.",
+        "category": "combined",
+        "tools_used": [
+          "document_search",
+          "web_search",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 6,
+        "tool_calls": 5,
+        "llm_calls": 1,
+        "duration_ms": 76,
+        "sources": 1,
+        "warnings": 0,
+        "verification_success": true,
+        "claims": {
+          "verified": 4,
+          "unverified": 0,
+          "conflicting": 0
+        },
+        "source_quality": 1.0
+      },
+      {
+        "id": "A11",
+        "question": "My document says chunk overlap helps retrieval. Is that still true according to the latest sources?",
+        "category": "combined",
+        "tools_used": [
+          "document_search",
+          "web_search",
+          "web_fetch",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 7,
+        "tool_calls": 6,
+        "llm_calls": 1,
+        "duration_ms": 84,
+        "sources": 1,
+        "warnings": 0,
+        "verification_success": false,
+        "claims": {
+          "verified": 4,
+          "unverified": 0,
+          "conflicting": 0
+        },
+        "source_quality": 1.0
+      },
+      {
+        "id": "A12",
+        "question": "Using my documents and the latest news, what are the limits of retrieval augmented generation?",
+        "category": "failure_fallback",
+        "tools_used": [
+          "document_search",
+          "web_search",
+          "web_search",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 6,
+        "tool_calls": 5,
+        "llm_calls": 1,
+        "duration_ms": 61,
+        "sources": 1,
+        "warnings": 2,
+        "source_quality": 1.0
+      },
+      {
+        "id": "A13",
+        "question": "What does my document say about quantum computing?",
+        "category": "out_of_corpus",
+        "tools_used": [
+          "document_search",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 4,
+        "tool_calls": 3,
+        "llm_calls": 1,
+        "duration_ms": 70,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 1.0,
+        "abstained": false
+      },
+      {
+        "id": "A14",
+        "question": "Summarise what my uploaded documents say about the weaknesses of language models and about agent guardrails.",
+        "category": "documents_only",
+        "tools_used": [
+          "document_search",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 4,
+        "tool_calls": 3,
+        "llm_calls": 1,
+        "duration_ms": 70,
+        "sources": 1,
+        "warnings": 0,
+        "source_quality": 0.5
+      },
+      {
+        "id": "A15",
+        "question": "What is the latest news about agentic AI frameworks?",
+        "category": "web_only",
+        "tools_used": [
+          "web_search",
+          "web_fetch",
+          "evidence_compare",
+          "source_verify"
+        ],
+        "missing_tools": [],
+        "forbidden_tools_used": [],
+        "order_ok": true,
+        "tool_selection_correct": true,
+        "unnecessary_tool_calls": 0,
+        "completed": true,
+        "iterations": 5,
+        "tool_calls": 4,
+        "llm_calls": 1,
+        "duration_ms": 59,
+        "sources": 1,
+        "warnings": 1,
+        "source_quality": 1.0
+      }
+    ]
+  },
+  "retrieval": {
+    "k": 5,
+    "cases": 36,
+    "answerable": 31,
+    "documents": 12,
+    "categories": {
+      "exact_keyword": 6,
+      "semantic": 6,
+      "technical_terminology": 6,
+      "multi_section": 5,
+      "similar_documents": 5,
+      "ambiguous": 4,
+      "insufficient_evidence": 4
+    },
+    "chunking": {
+      "fixed": {
+        "chunks": 25,
+        "unlabelled_answerable_cases": [],
+        "configs": [
+          {
+            "name": "1_dense",
+            "label": "Dense only",
+            "settings": {
+              "retrieval_mode": "dense"
+            },
+            "metrics": {
+              "precision@5": 0.23225806451612915,
+              "recall@5": 0.8521505376344086,
+              "ndcg@5": 0.7675282230262481,
+              "hit@5": 0.9354838709677419,
+              "evidence_recall": 0.9086021505376345,
+              "context_precision": 0.7687275985663082,
+              "context_relevance": 0.23225806451612915,
+              "map": 0.7178763440860214,
+              "mrr": 0.7698924731182795,
+              "diversity": 0.8055555555555559,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9489044006028785,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.7083333333333334,
+                "ndcg@5": 0.6329202270163535,
+                "recall@5": 0.7083333333333334,
+                "hit@5": 0.8333333333333334
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.8888888888888888,
+                "ndcg@5": 0.8844289327304549,
+                "recall@5": 0.9166666666666666,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.64,
+                "ndcg@5": 0.6474395425538593,
+                "recall@5": 0.7,
+                "hit@5": 0.8
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.8,
+                "ndcg@5": 0.7750013399816748,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.5277777777777778,
+                "ndcg@5": 0.6278830463459667,
+                "recall@5": 0.8888888888888888,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6539057474756091,
+              "unanswerable_top_score": 0.5679358795963978,
+              "separability": 0.9354838709677419
+            },
+            "latency_ms": {
+              "retrieval_mean": 10.412708330679582,
+              "rerank_mean": 0.0,
+              "total_mean": 10.499997213224155,
+              "total_p95": 14.061000023502856
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "2_bm25",
+            "label": "BM25 only",
+            "settings": {
+              "retrieval_mode": "bm25"
+            },
+            "metrics": {
+              "precision@5": 0.40430107526881714,
+              "recall@5": 0.9435483870967742,
+              "ndcg@5": 0.899654037086935,
+              "hit@5": 1.0,
+              "evidence_recall": 0.9838709677419355,
+              "context_precision": 0.9087813620071684,
+              "context_relevance": 0.40430107526881714,
+              "map": 0.864426523297491,
+              "mrr": 0.9220430107526881,
+              "diversity": 0.7087962962962966,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.8888888888888888,
+                "ndcg@5": 0.8241699427490569,
+                "recall@5": 0.875,
+                "hit@5": 1.0
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.85,
+                "ndcg@5": 0.7754430630676099,
+                "recall@5": 0.8,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.9,
+                "ndcg@5": 0.9101301085439291,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 1.0,
+                "ndcg@5": 0.9618199605238291,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 1.0,
+              "unanswerable_top_score": 0.6,
+              "separability": 0.7
+            },
+            "latency_ms": {
+              "retrieval_mean": 1.5597083353592704,
+              "rerank_mean": 0.0,
+              "total_mean": 1.6125722177093849,
+              "total_p95": 4.066099994815886
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "3_hybrid_linear",
+            "label": "Dense + BM25 (linear fusion)",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "linear"
+            },
+            "metrics": {
+              "precision@5": 0.25806451612903236,
+              "recall@5": 0.9327956989247312,
+              "ndcg@5": 0.8827480168358592,
+              "hit@5": 1.0,
+              "evidence_recall": 0.9731182795698925,
+              "context_precision": 0.8870967741935484,
+              "context_relevance": 0.25806451612903236,
+              "map": 0.8463261648745519,
+              "mrr": 0.8897849462365591,
+              "diversity": 0.8055555555555558,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.8459915683442998,
+                "recall@5": 0.875,
+                "hit@5": 1.0
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9418201549678554,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.75,
+                "ndcg@5": 0.7301841859614265,
+                "recall@5": 0.8,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.9,
+                "ndcg@5": 0.9101301085439291,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.7777777777777777,
+                "ndcg@5": 0.812248903170642,
+                "recall@5": 0.8888888888888888,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6483234092903629,
+              "unanswerable_top_score": 0.5500551966409786,
+              "separability": 0.9548387096774194
+            },
+            "latency_ms": {
+              "retrieval_mean": 16.20819722463946,
+              "rerank_mean": 0.0,
+              "total_mean": 16.330999996474322,
+              "total_p95": 21.591999975498766
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "4_hybrid_rrf",
+            "label": "Hybrid + RRF",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf"
+            },
+            "metrics": {
+              "precision@5": 0.25806451612903236,
+              "recall@5": 0.9112903225806451,
+              "ndcg@5": 0.8474172394546117,
+              "hit@5": 0.967741935483871,
+              "evidence_recall": 0.9516129032258065,
+              "context_precision": 0.8401433691756273,
+              "context_relevance": 0.25806451612903236,
+              "map": 0.807347670250896,
+              "mrr": 0.8505376344086021,
+              "diversity": 0.8111111111111114,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.75,
+                "ndcg@5": 0.6793249016776332,
+                "recall@5": 0.7083333333333334,
+                "hit@5": 0.8333333333333334
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 0.986620131524698,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.7066666666666667,
+                "ndcg@5": 0.708754261830405,
+                "recall@5": 0.8,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.9,
+                "ndcg@5": 0.8962549318212425,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.611111111111111,
+                "ndcg@5": 0.7497394185402454,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6476985274138897,
+              "unanswerable_top_score": 0.5524203682551365,
+              "separability": 0.9741935483870968
+            },
+            "latency_ms": {
+              "retrieval_mean": 14.304688897229628,
+              "rerank_mean": 0.0,
+              "total_mean": 14.408558330615051,
+              "total_p95": 16.197699995245785
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "5_hybrid_rrf_rerank",
+            "label": "Hybrid + RRF + reranker",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf",
+              "rerank_enabled": true
+            },
+            "metrics": {
+              "precision@5": 0.26451612903225813,
+              "recall@5": 0.9274193548387096,
+              "ndcg@5": 0.8369214817311235,
+              "hit@5": 0.967741935483871,
+              "evidence_recall": 0.9516129032258065,
+              "context_precision": 0.8193548387096773,
+              "context_relevance": 0.26451612903225813,
+              "map": 0.7919354838709676,
+              "mrr": 0.8344086021505376,
+              "diversity": 0.6888888888888892,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.6388888888888888,
+                "ndcg@5": 0.6343954621068545,
+                "recall@5": 0.875,
+                "hit@5": 1.0
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.8400000000000001,
+                "ndcg@5": 0.8175085236608102,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.9,
+                "ndcg@5": 0.9101301085439291,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.4444444444444444,
+                "ndcg@5": 0.5,
+                "recall@5": 0.6666666666666666,
+                "hit@5": 0.6666666666666666
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6239841417889015,
+              "unanswerable_top_score": 0.5266783975863542,
+              "separability": 0.8903225806451613
+            },
+            "latency_ms": {
+              "retrieval_mean": 12.747752780948455,
+              "rerank_mean": 2.1600138845517196,
+              "total_mean": 15.007252774214269,
+              "total_p95": 25.682399980723858
+            },
+            "reranker_applied": "36/36"
+          },
+          {
+            "name": "6_query_transform_hybrid",
+            "label": "Query transformation + hybrid",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf",
+              "query_expansion": true,
+              "query_multi": true
+            },
+            "metrics": {
+              "precision@5": 0.25161290322580654,
+              "recall@5": 0.8951612903225806,
+              "ndcg@5": 0.8285050851655096,
+              "hit@5": 0.967741935483871,
+              "evidence_recall": 0.9516129032258065,
+              "context_precision": 0.8336917562724013,
+              "context_relevance": 0.25161290322580654,
+              "map": 0.7839605734767024,
+              "mrr": 0.836021505376344,
+              "diversity": 0.8111111111111114,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.75,
+                "ndcg@5": 0.6793249016776332,
+                "recall@5": 0.7083333333333334,
+                "hit@5": 0.8333333333333334
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 0.9355245321275764,
+                "recall@5": 0.9166666666666666,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.7166666666666666,
+                "ndcg@5": 0.714128343791064,
+                "recall@5": 0.8,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.8,
+                "ndcg@5": 0.8349402125446966,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.611111111111111,
+                "ndcg@5": 0.7497394185402454,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6497939172680091,
+              "unanswerable_top_score": 0.5524203682551365,
+              "separability": 1.0
+            },
+            "latency_ms": {
+              "retrieval_mean": 12.936130557338604,
+              "rerank_mean": 0.0,
+              "total_mean": 13.027888887639469,
+              "total_p95": 34.26649997709319
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "7_query_transform_hybrid_rerank",
+            "label": "Query transformation + hybrid + reranker",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf",
+              "query_expansion": true,
+              "query_multi": true,
+              "rerank_enabled": true
+            },
+            "metrics": {
+              "precision@5": 0.26451612903225813,
+              "recall@5": 0.9274193548387096,
+              "ndcg@5": 0.8369214817311235,
+              "hit@5": 0.967741935483871,
+              "evidence_recall": 0.9516129032258065,
+              "context_precision": 0.8193548387096773,
+              "context_relevance": 0.26451612903225813,
+              "map": 0.7919354838709676,
+              "mrr": 0.8344086021505376,
+              "diversity": 0.6888888888888892,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.6388888888888888,
+                "ndcg@5": 0.6343954621068545,
+                "recall@5": 0.875,
+                "hit@5": 1.0
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.8400000000000001,
+                "ndcg@5": 0.8175085236608102,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.9,
+                "ndcg@5": 0.9101301085439291,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.4444444444444444,
+                "ndcg@5": 0.5,
+                "recall@5": 0.6666666666666666,
+                "hit@5": 0.6666666666666666
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6233053249622127,
+              "unanswerable_top_score": 0.5266783975863542,
+              "separability": 0.896774193548387
+            },
+            "latency_ms": {
+              "retrieval_mean": 15.938338886674805,
+              "rerank_mean": 2.2249416748915487,
+              "total_mean": 18.26795278045918,
+              "total_p95": 36.8587999837473
+            },
+            "reranker_applied": "36/36"
+          }
+        ]
+      },
+      "structure": {
+        "chunks": 40,
+        "unlabelled_answerable_cases": [],
+        "configs": [
+          {
+            "name": "1_dense",
+            "label": "Dense only",
+            "settings": {
+              "retrieval_mode": "dense"
+            },
+            "metrics": {
+              "precision@5": 0.19354838709677427,
+              "recall@5": 0.8118279569892474,
+              "ndcg@5": 0.6719124079920283,
+              "hit@5": 0.9032258064516129,
+              "evidence_recall": 0.8602150537634409,
+              "context_precision": 0.6451612903225806,
+              "context_relevance": 0.19354838709677427,
+              "map": 0.6105734767025088,
+              "mrr": 0.6440860215053763,
+              "diversity": 0.716666666666667,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 0.7222222222222222,
+                "ndcg@5": 0.793643251190486,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.35833333333333334,
+                "ndcg@5": 0.41984139935798104,
+                "recall@5": 0.6666666666666666,
+                "hit@5": 0.8333333333333334
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.7000000000000001,
+                "ndcg@5": 0.7311421345390903,
+                "recall@5": 0.8333333333333334,
+                "hit@5": 0.8333333333333334
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.6900000000000001,
+                "ndcg@5": 0.7002531670683775,
+                "recall@5": 0.8,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.7,
+                "ndcg@5": 0.6488153892673832,
+                "recall@5": 0.7,
+                "hit@5": 0.8
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.7777777777777777,
+                "ndcg@5": 0.8053937185162438,
+                "recall@5": 0.8888888888888888,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.666674605054819,
+              "unanswerable_top_score": 0.5717346455498792,
+              "separability": 0.9741935483870968
+            },
+            "latency_ms": {
+              "retrieval_mean": 18.104413891301697,
+              "rerank_mean": 0.0,
+              "total_mean": 18.196852779106443,
+              "total_p95": 33.471799979452044
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "2_bm25",
+            "label": "BM25 only",
+            "settings": {
+              "retrieval_mode": "bm25"
+            },
+            "metrics": {
+              "precision@5": 0.33333333333333337,
+              "recall@5": 0.9354838709677419,
+              "ndcg@5": 0.8434817192896784,
+              "hit@5": 0.967741935483871,
+              "evidence_recall": 0.967741935483871,
+              "context_precision": 0.8318996415770609,
+              "context_relevance": 0.33333333333333337,
+              "map": 0.7996415770609319,
+              "mrr": 0.8306451612903226,
+              "diversity": 0.6722222222222224,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.5416666666666666,
+                "ndcg@5": 0.5509472096636278,
+                "recall@5": 0.75,
+                "hit@5": 0.8333333333333334
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.9,
+                "ndcg@5": 0.9248101040007676,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.8,
+                "ndcg@5": 0.7750013399816748,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.8333333333333334,
+                "ndcg@5": 0.9040876888381987,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 1.0,
+              "unanswerable_top_score": 0.6,
+              "separability": 0.7
+            },
+            "latency_ms": {
+              "retrieval_mean": 1.3002611117877274,
+              "rerank_mean": 0.0,
+              "total_mean": 1.344505553586512,
+              "total_p95": 2.174900029785931
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "3_hybrid_linear",
+            "label": "Dense + BM25 (linear fusion)",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "linear"
+            },
+            "metrics": {
+              "precision@5": 0.23225806451612913,
+              "recall@5": 0.9516129032258065,
+              "ndcg@5": 0.8421392955668017,
+              "hit@5": 1.0,
+              "evidence_recall": 1.0,
+              "context_precision": 0.8286738351254479,
+              "context_relevance": 0.23225806451612913,
+              "map": 0.7910394265232974,
+              "mrr": 0.8247311827956989,
+              "diversity": 0.7333333333333336,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.6722222222222222,
+                "ndcg@5": 0.6562505583256978,
+                "recall@5": 0.8333333333333334,
+                "hit@5": 1.0
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.7666666666666666,
+                "ndcg@5": 0.8389384477918316,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.74,
+                "ndcg@5": 0.7261859507142916,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.8333333333333334,
+                "ndcg@5": 0.9040876888381987,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6583709206047734,
+              "unanswerable_top_score": 0.5543170232593069,
+              "separability": 0.9548387096774194
+            },
+            "latency_ms": {
+              "retrieval_mean": 13.948438899306995,
+              "rerank_mean": 0.0,
+              "total_mean": 14.012791659398419,
+              "total_p95": 15.78349998453632
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "4_hybrid_rrf",
+            "label": "Hybrid + RRF",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf"
+            },
+            "metrics": {
+              "precision@5": 0.2193548387096775,
+              "recall@5": 0.9032258064516129,
+              "ndcg@5": 0.8237314981811463,
+              "hit@5": 0.967741935483871,
+              "evidence_recall": 0.9516129032258065,
+              "context_precision": 0.8275985663082437,
+              "context_relevance": 0.2193548387096775,
+              "map": 0.7792114695340502,
+              "mrr": 0.8236559139784947,
+              "diversity": 0.7111111111111114,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.75,
+                "ndcg@5": 0.6666666666666666,
+                "recall@5": 0.6666666666666666,
+                "hit@5": 0.8333333333333334
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.7666666666666666,
+                "ndcg@5": 0.7861248232773134,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.74,
+                "ndcg@5": 0.7261859507142916,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.8333333333333334,
+                "ndcg@5": 0.9040876888381987,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.659006328698418,
+              "unanswerable_top_score": 0.5543170232593069,
+              "separability": 0.9548387096774194
+            },
+            "latency_ms": {
+              "retrieval_mean": 12.538047217983856,
+              "rerank_mean": 0.0,
+              "total_mean": 12.598247220416347,
+              "total_p95": 15.046100015752017
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "5_hybrid_rrf_rerank",
+            "label": "Hybrid + RRF + reranker",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf",
+              "rerank_enabled": true
+            },
+            "metrics": {
+              "precision@5": 0.20645161290322586,
+              "recall@5": 0.8548387096774194,
+              "ndcg@5": 0.7384911572995425,
+              "hit@5": 0.9032258064516129,
+              "evidence_recall": 0.8870967741935484,
+              "context_precision": 0.7209677419354837,
+              "context_relevance": 0.20645161290322586,
+              "map": 0.6854838709677418,
+              "mrr": 0.7306451612903224,
+              "diversity": 0.6888888888888892,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.34722222222222215,
+                "ndcg@5": 0.36245891740171815,
+                "recall@5": 0.5833333333333334,
+                "hit@5": 0.6666666666666666
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.8400000000000001,
+                "ndcg@5": 0.8175085236608102,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.6666666666666667,
+                "ndcg@5": 0.6226294385530917,
+                "recall@5": 0.7,
+                "hit@5": 0.8
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.5111111111111111,
+                "ndcg@5": 0.6289509357448472,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6478326145214562,
+              "unanswerable_top_score": 0.5224278144019133,
+              "separability": 0.9354838709677419
+            },
+            "latency_ms": {
+              "retrieval_mean": 15.22905000375532,
+              "rerank_mean": 1.1570972225551184,
+              "total_mean": 16.472905554110184,
+              "total_p95": 20.412299956660718
+            },
+            "reranker_applied": "36/36"
+          },
+          {
+            "name": "6_query_transform_hybrid",
+            "label": "Query transformation + hybrid",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf",
+              "query_expansion": true,
+              "query_multi": true
+            },
+            "metrics": {
+              "precision@5": 0.21290322580645168,
+              "recall@5": 0.8870967741935484,
+              "ndcg@5": 0.8305751028427932,
+              "hit@5": 0.967741935483871,
+              "evidence_recall": 0.9354838709677419,
+              "context_precision": 0.8480286738351254,
+              "context_relevance": 0.21290322580645168,
+              "map": 0.7915770609318996,
+              "mrr": 0.8451612903225806,
+              "diversity": 0.7111111111111112,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.75,
+                "ndcg@5": 0.6666666666666666,
+                "recall@5": 0.6666666666666666,
+                "hit@5": 0.8333333333333334
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.8,
+                "ndcg@5": 0.7547411228938167,
+                "recall@5": 0.8,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.74,
+                "ndcg@5": 0.7261859507142916,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.8333333333333334,
+                "ndcg@5": 0.9040876888381987,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6569805081277725,
+              "unanswerable_top_score": 0.5543170232593069,
+              "separability": 0.9354838709677419
+            },
+            "latency_ms": {
+              "retrieval_mean": 13.719219441150521,
+              "rerank_mean": 0.0,
+              "total_mean": 13.777711108559743,
+              "total_p95": 37.71290002623573
+            },
+            "reranker_applied": null
+          },
+          {
+            "name": "7_query_transform_hybrid_rerank",
+            "label": "Query transformation + hybrid + reranker",
+            "settings": {
+              "retrieval_mode": "hybrid",
+              "hybrid_fusion": "rrf",
+              "query_expansion": true,
+              "query_multi": true,
+              "rerank_enabled": true
+            },
+            "metrics": {
+              "precision@5": 0.20645161290322586,
+              "recall@5": 0.8548387096774194,
+              "ndcg@5": 0.7384911572995425,
+              "hit@5": 0.9032258064516129,
+              "evidence_recall": 0.8870967741935484,
+              "context_precision": 0.7209677419354837,
+              "context_relevance": 0.20645161290322586,
+              "map": 0.6854838709677418,
+              "mrr": 0.7306451612903224,
+              "diversity": 0.6944444444444448,
+              "duplicate_rate": 0.0
+            },
+            "by_category": {
+              "exact_keyword": {
+                "cases": 6,
+                "mrr": 1.0,
+                "ndcg@5": 1.0,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "semantic": {
+                "cases": 6,
+                "mrr": 0.34722222222222215,
+                "ndcg@5": 0.36245891740171815,
+                "recall@5": 0.5833333333333334,
+                "hit@5": 0.6666666666666666
+              },
+              "technical_terminology": {
+                "cases": 6,
+                "mrr": 0.9166666666666666,
+                "ndcg@5": 0.9384882922619097,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              },
+              "multi_section": {
+                "cases": 5,
+                "mrr": 0.8400000000000001,
+                "ndcg@5": 0.8175085236608102,
+                "recall@5": 0.9,
+                "hit@5": 1.0
+              },
+              "similar_documents": {
+                "cases": 5,
+                "mrr": 0.6666666666666667,
+                "ndcg@5": 0.6226294385530917,
+                "recall@5": 0.7,
+                "hit@5": 0.8
+              },
+              "ambiguous": {
+                "cases": 3,
+                "mrr": 0.5111111111111111,
+                "ndcg@5": 0.6289509357448472,
+                "recall@5": 1.0,
+                "hit@5": 1.0
+              }
+            },
+            "abstention_signal": {
+              "answerable_top_score": 0.6330176943789463,
+              "unanswerable_top_score": 0.5224278144019133,
+              "separability": 0.9354838709677419
+            },
+            "latency_ms": {
+              "retrieval_mean": 16.669677777422798,
+              "rerank_mean": 1.1814111154914524,
+              "total_mean": 17.940019451392192,
+              "total_p95": 39.4341999781318
+            },
+            "reranker_applied": "36/36"
+          }
+        ]
+      }
+    },
+    "note": "OFFLINE: dense = hashing bag-of-words, reranker = lexical stand-in. Verifies the harness and wiring; not evidence about real models."
+  }
+}

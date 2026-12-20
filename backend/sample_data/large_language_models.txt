@@ -1,0 +1,9 @@
+Large Language Models
+
+A large language model is a neural network trained on very large collections of text to predict the next token in a sequence. Most modern models use the transformer architecture, whose attention mechanism lets every token in the input weigh its relationship to every other token.
+
+Text is split into tokens, which are pieces of words, before it enters the model. The context window is the maximum number of tokens the model can consider at once, including both the prompt and its reply. Anything beyond that limit is simply not visible to the model.
+
+Training happens in stages. Pre-training teaches general language patterns from raw text. Instruction tuning and reinforcement learning from human feedback then shape the model to follow directions and produce helpful, safe responses.
+
+Language models can summarise, translate, write code and answer questions, but they have well known weaknesses. They may produce fluent statements that are false, a behaviour called hallucination. Their knowledge stops at the training cutoff date, and they cannot see private documents unless those are supplied in the prompt.

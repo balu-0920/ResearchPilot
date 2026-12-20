@@ -1,0 +1,431 @@
+{
+ "description": "Labelled retrieval cases over data/retrieval_corpus. A chunk is relevant when it comes from a listed document AND contains one of the evidence phrases (normalised). Cases with no relevant_docs are unanswerable/underspecified and are reported separately.",
+ "cases": [
+  {
+   "id": "exa-1",
+   "category": "exact_keyword",
+   "question": "What does ERR-5031 mean?",
+   "relevant_docs": [
+    "api_error_codes.md"
+   ],
+   "evidence": [
+    "ERR-5031 means the vector search service is temporarily unavailable"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "exa-2",
+   "category": "exact_keyword",
+   "question": "What is the default value of --max-retries?",
+   "relevant_docs": [
+    "api_error_codes.md"
+   ],
+   "evidence": [
+    "its default is 3"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "exa-3",
+   "category": "exact_keyword",
+   "question": "ERR-4290",
+   "relevant_docs": [
+    "api_error_codes.md"
+   ],
+   "evidence": [
+    "ERR-4290 means the caller exceeded the rate limit"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "exa-4",
+   "category": "exact_keyword",
+   "question": "How long is a JSON web token valid?",
+   "relevant_docs": [
+    "security_runbook.md"
+   ],
+   "evidence": [
+    "valid for 15 minutes"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "exa-5",
+   "category": "exact_keyword",
+   "question": "What is numCandidates?",
+   "relevant_docs": [
+    "vector_database_ops.md"
+   ],
+   "evidence": [
+    "numCandidates, the number of neighbours examined inside the index"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "exa-6",
+   "category": "exact_keyword",
+   "question": "What is the value of --backoff-seconds?",
+   "relevant_docs": [
+    "api_error_codes.md"
+   ],
+   "evidence": [
+    "--backoff-seconds sets the first delay"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sem-1",
+   "category": "semantic",
+   "question": "How can a search match text that uses different wording than my question?",
+   "relevant_docs": [
+    "dense_retrieval.md"
+   ],
+   "evidence": [
+    "a question phrased differently from the document can still find it"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sem-2",
+   "category": "semantic",
+   "question": "Why does attaching sources to answers cut down on made-up facts?",
+   "relevant_docs": [
+    "rag_overview.md",
+    "rag_overview_copy.md"
+   ],
+   "evidence": [
+    "reduces hallucination"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sem-3",
+   "category": "semantic",
+   "question": "Which technique lets me avoid retraining the model when my knowledge changes?",
+   "relevant_docs": [
+    "rag_overview.md",
+    "rag_overview_copy.md"
+   ],
+   "evidence": [
+    "updating the documents updates the answers"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sem-4",
+   "category": "semantic",
+   "question": "Why is a model that reads the question and passage together slower?",
+   "relevant_docs": [
+    "reranking.md"
+   ],
+   "evidence": [
+    "nothing can be precomputed"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sem-5",
+   "category": "semantic",
+   "question": "How do I stop someone from guessing passwords by trying many times?",
+   "relevant_docs": [
+    "security_runbook.md"
+   ],
+   "evidence": [
+    "Sign-in attempts are limited per client address"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sem-6",
+   "category": "semantic",
+   "question": "What should happen when the second-stage scorer is down?",
+   "relevant_docs": [
+    "reranking.md"
+   ],
+   "evidence": [
+    "fall back to the order produced by the first stage"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "tec-1",
+   "category": "technical_terminology",
+   "question": "What do k1 and b control in BM25?",
+   "relevant_docs": [
+    "keyword_search_bm25.md"
+   ],
+   "evidence": [
+    "k1 controls term frequency saturation",
+    "b controls length normalisation"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "tec-2",
+   "category": "technical_terminology",
+   "question": "How is reciprocal rank fusion computed?",
+   "relevant_docs": [
+    "hybrid_fusion.md"
+   ],
+   "evidence": [
+    "1 divided by the sum of a constant k and r"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "tec-3",
+   "category": "technical_terminology",
+   "question": "What does nDCG measure and how is it normalised?",
+   "relevant_docs": [
+    "evaluation_metrics.md"
+   ],
+   "evidence": [
+    "divides by the best achievable value"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "tec-4",
+   "category": "technical_terminology",
+   "question": "Explain HNSW approximate nearest neighbour search",
+   "relevant_docs": [
+    "dense_retrieval.md"
+   ],
+   "evidence": [
+    "indexes such as HNSW build a graph of neighbours"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "tec-5",
+   "category": "technical_terminology",
+   "question": "What is SSRF protection doing with redirects?",
+   "relevant_docs": [
+    "security_runbook.md"
+   ],
+   "evidence": [
+    "including after a redirect"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "tec-6",
+   "category": "technical_terminology",
+   "question": "How is cosine similarity defined for embeddings?",
+   "relevant_docs": [
+    "dense_retrieval.md"
+   ],
+   "evidence": [
+    "compares the direction of two vectors and ignores their length"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "mul-1",
+   "category": "multi_section",
+   "question": "Compare dense retrieval and BM25 keyword search strengths and weaknesses",
+   "relevant_docs": [
+    "dense_retrieval.md",
+    "keyword_search_bm25.md"
+   ],
+   "evidence": [
+    "rare identifiers, product codes and exact numbers are often blurred away",
+    "cannot connect different words with the same meaning"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "mul-2",
+   "category": "multi_section",
+   "question": "What are the limits of the research agent and what happens when it hits them?",
+   "relevant_docs": [
+    "agent_design.md"
+   ],
+   "evidence": [
+    "at most 8 iterations and 12 tool calls",
+    "answers from the evidence it already has"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "mul-3",
+   "category": "multi_section",
+   "question": "How do chunk size and overlap each affect retrieval?",
+   "relevant_docs": [
+    "chunking_guide.md"
+   ],
+   "evidence": [
+    "very large chunks mix several topics",
+    "Too much sharing wastes space"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "mul-4",
+   "category": "multi_section",
+   "question": "What is the difference between precision at K and recall at K, and what is MRR?",
+   "relevant_docs": [
+    "evaluation_metrics.md"
+   ],
+   "evidence": [
+    "Precision at K is the fraction",
+    "mean reciprocal rank"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "mul-5",
+   "category": "multi_section",
+   "question": "How does the vector index handle isolation and what happens if the embedding dimension changes?",
+   "relevant_docs": [
+    "vector_database_ops.md"
+   ],
+   "evidence": [
+    "Every query carries a filter on the project identifier",
+    "the index must be recreated"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sim-1",
+   "category": "similar_documents",
+   "question": "What are the stages of a typical RAG pipeline?",
+   "relevant_docs": [
+    "rag_overview.md",
+    "rag_overview_copy.md"
+   ],
+   "evidence": [
+    "documents are split into chunks"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sim-2",
+   "category": "similar_documents",
+   "question": "What is reciprocal rank fusion and why not just add scores?",
+   "relevant_docs": [
+    "hybrid_fusion.md"
+   ],
+   "evidence": [
+    "a BM25 score can be any positive number"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sim-3",
+   "category": "similar_documents",
+   "question": "How does a bi-encoder differ from a cross-encoder?",
+   "relevant_docs": [
+    "reranking.md"
+   ],
+   "evidence": [
+    "A cross-encoder reads the question and the passage together"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sim-4",
+   "category": "similar_documents",
+   "question": "Which model gives better accuracy for rescoring a short candidate list?",
+   "relevant_docs": [
+    "reranking.md"
+   ],
+   "evidence": [
+    "applied only to a short list of candidates"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "sim-5",
+   "category": "similar_documents",
+   "question": "How does the BGE small model treat queries versus documents?",
+   "relevant_docs": [
+    "dense_retrieval.md"
+   ],
+   "evidence": [
+    "while documents are embedded without it"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "amb-1",
+   "category": "ambiguous",
+   "question": "How many does it use?",
+   "relevant_docs": [],
+   "evidence": [],
+   "answerable": false
+  },
+  {
+   "id": "amb-2",
+   "category": "ambiguous",
+   "question": "What is the limit?",
+   "relevant_docs": [
+    "api_error_codes.md",
+    "agent_design.md",
+    "security_runbook.md"
+   ],
+   "evidence": [
+    "exceeded the rate limit",
+    "at most 8 iterations",
+    "Research requests are limited per user per minute"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "amb-3",
+   "category": "ambiguous",
+   "question": "Tell me about tokens",
+   "relevant_docs": [
+    "security_runbook.md"
+   ],
+   "evidence": [
+    "valid for 15 minutes"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "amb-4",
+   "category": "ambiguous",
+   "question": "What about the index?",
+   "relevant_docs": [
+    "vector_database_ops.md"
+   ],
+   "evidence": [
+    "The vector index is defined on the embedding field"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "ins-1",
+   "category": "insufficient_evidence",
+   "question": "What is the company's refund policy for annual subscriptions?",
+   "relevant_docs": [],
+   "evidence": [],
+   "answerable": false
+  },
+  {
+   "id": "ins-2",
+   "category": "insufficient_evidence",
+   "question": "Who won the 2022 football world cup?",
+   "relevant_docs": [],
+   "evidence": [],
+   "answerable": false
+  },
+  {
+   "id": "ins-3",
+   "category": "insufficient_evidence",
+   "question": "What is the maximum upload size for video files?",
+   "relevant_docs": [],
+   "evidence": [],
+   "answerable": false
+  },
+  {
+   "id": "ins-4",
+   "category": "insufficient_evidence",
+   "question": "How much does the enterprise plan cost per seat?",
+   "relevant_docs": [],
+   "evidence": [],
+   "answerable": false
+  }
+ ]
+}

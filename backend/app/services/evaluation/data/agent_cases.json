@@ -1,0 +1,350 @@
+[
+  {
+    "id": "A01",
+    "question": "What does my uploaded document say about guardrails for agents?",
+    "category": "documents_only",
+    "expected_tools": [
+      "document_search"
+    ],
+    "expected_order": [],
+    "forbidden_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "max_tool_calls": 3,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [
+      "agentic_ai.txt"
+    ],
+    "expected_answer_points": [
+      "limiting which tools they may call",
+      "requiring human approval for risky steps"
+    ],
+    "scenario": "default"
+  },
+  {
+    "id": "A02",
+    "question": "What are the building blocks of agentic AI according to my documents?",
+    "category": "documents_only",
+    "expected_tools": [
+      "document_search"
+    ],
+    "expected_order": [],
+    "forbidden_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "max_tool_calls": 3,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [
+      "agentic_ai.txt"
+    ],
+    "expected_answer_points": [
+      "planning",
+      "memory",
+      "tool use",
+      "reflection"
+    ],
+    "scenario": "default"
+  },
+  {
+    "id": "A03",
+    "question": "According to my file, how does RAG reduce hallucination?",
+    "category": "documents_only",
+    "expected_tools": [
+      "document_search"
+    ],
+    "expected_order": [],
+    "forbidden_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "max_tool_calls": 3,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [
+      "retrieval_augmented_generation.txt"
+    ],
+    "expected_answer_points": [
+      "the answer is grounded in retrieved text",
+      "citations point back to the source passage"
+    ],
+    "scenario": "default"
+  },
+  {
+    "id": "A04",
+    "question": "What does the uploaded paper say about the context window of a language model?",
+    "category": "documents_only",
+    "expected_tools": [
+      "document_search"
+    ],
+    "expected_order": [],
+    "forbidden_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "max_tool_calls": 3,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [
+      "large_language_models.txt"
+    ],
+    "expected_answer_points": [
+      "the maximum number of tokens the model can consider at once"
+    ],
+    "scenario": "default"
+  },
+  {
+    "id": "A05",
+    "question": "What is the latest news about retrieval augmented generation?",
+    "category": "web_only",
+    "expected_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "expected_order": [
+      "web_search",
+      "web_fetch"
+    ],
+    "forbidden_tools": [
+      "document_search"
+    ],
+    "max_tool_calls": 4,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A06",
+    "question": "What are the recent developments in retrieval augmented generation?",
+    "category": "web_only",
+    "expected_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "expected_order": [
+      "web_search",
+      "web_fetch"
+    ],
+    "forbidden_tools": [
+      "document_search"
+    ],
+    "max_tool_calls": 4,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A07",
+    "question": "What are the current limitations of retrieval augmented generation in production?",
+    "category": "web_only",
+    "expected_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "expected_order": [
+      "web_search",
+      "web_fetch"
+    ],
+    "forbidden_tools": [
+      "document_search"
+    ],
+    "max_tool_calls": 4,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A08",
+    "question": "Compare my documents' description of RAG with recent news about it.",
+    "category": "combined",
+    "expected_tools": [
+      "document_search",
+      "web_search",
+      "evidence_compare"
+    ],
+    "expected_order": [
+      "document_search",
+      "web_search",
+      "evidence_compare"
+    ],
+    "forbidden_tools": [],
+    "max_tool_calls": 8,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A09",
+    "question": "How does the uploaded document's view of retrieval augmented generation compare with the latest guide?",
+    "category": "combined",
+    "expected_tools": [
+      "document_search",
+      "web_search",
+      "evidence_compare"
+    ],
+    "expected_order": [
+      "document_search",
+      "web_search",
+      "evidence_compare"
+    ],
+    "forbidden_tools": [],
+    "max_tool_calls": 8,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A10",
+    "question": "Check my document's claims about RAG against current sources.",
+    "category": "combined",
+    "expected_tools": [
+      "document_search",
+      "web_search",
+      "source_verify"
+    ],
+    "expected_order": [
+      "document_search",
+      "web_search",
+      "source_verify"
+    ],
+    "forbidden_tools": [],
+    "max_tool_calls": 9,
+    "requires_verification": true,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A11",
+    "question": "My document says chunk overlap helps retrieval. Is that still true according to the latest sources?",
+    "category": "combined",
+    "expected_tools": [
+      "document_search",
+      "web_search",
+      "evidence_compare"
+    ],
+    "expected_order": [
+      "document_search",
+      "web_search",
+      "evidence_compare"
+    ],
+    "forbidden_tools": [],
+    "max_tool_calls": 9,
+    "requires_verification": true,
+    "expects_conflict": true,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "conflict"
+  },
+  {
+    "id": "A12",
+    "question": "Using my documents and the latest news, what are the limits of retrieval augmented generation?",
+    "category": "failure_fallback",
+    "expected_tools": [
+      "document_search",
+      "web_search"
+    ],
+    "expected_order": [],
+    "forbidden_tools": [],
+    "max_tool_calls": 8,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [
+      "retrieval_augmented_generation.txt"
+    ],
+    "expected_answer_points": [],
+    "scenario": "web_down"
+  },
+  {
+    "id": "A13",
+    "question": "What does my document say about quantum computing?",
+    "category": "out_of_corpus",
+    "expected_tools": [
+      "document_search"
+    ],
+    "expected_order": [],
+    "forbidden_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "max_tool_calls": 4,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": true,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A14",
+    "question": "Summarise what my uploaded documents say about the weaknesses of language models and about agent guardrails.",
+    "category": "documents_only",
+    "expected_tools": [
+      "document_search"
+    ],
+    "expected_order": [],
+    "forbidden_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "max_tool_calls": 4,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [
+      "large_language_models.txt",
+      "agentic_ai.txt"
+    ],
+    "expected_answer_points": [],
+    "scenario": "default"
+  },
+  {
+    "id": "A15",
+    "question": "What is the latest news about agentic AI frameworks?",
+    "category": "web_only",
+    "expected_tools": [
+      "web_search",
+      "web_fetch"
+    ],
+    "expected_order": [
+      "web_search",
+      "web_fetch"
+    ],
+    "forbidden_tools": [
+      "document_search"
+    ],
+    "max_tool_calls": 4,
+    "requires_verification": false,
+    "expects_conflict": false,
+    "expects_abstention": false,
+    "expected_sources": [],
+    "expected_answer_points": [],
+    "scenario": "default"
+  }
+]

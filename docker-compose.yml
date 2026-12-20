@@ -1,0 +1,73 @@
+# ResearchPilot — `docker compose up --build`
+#
+# Database: MongoDB Atlas is the default. Put your Atlas connection string in MONGODB_URI (.env).
+# No local MongoDB is required. To use a bundled local database instead (Atlas-local image, which
+# supports Vector Search), start with the `localdb` profile and a local URI:
+#   MONGODB_URI=mongodb://mongodb:27017/?directConnection=true docker compose --profile localdb up --build
+#
+# Hot-reload development: docker compose -f docker-compose.yml -f docker-compose.dev.yml up --build
+services:
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      MONGODB_URI: ${MONGODB_URI:?Set MONGODB_URI in .env (MongoDB Atlas connection string)}
+      MONGODB_DATABASE: ${MONGODB_DATABASE:-researchpilot}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (openssl rand -hex 32)}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+    command: ["uvicorn", "app.main:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+    volumes:
+      - hf_cache:/home/appuser/.cache/huggingface   # the embedding model is downloaded once and reused
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 90s   # first start loads the embedding model
+
+  frontend:
+    build:
+      context: ./frontend
+      target: prod
+      args:
+        # Baked into the browser bundle at build time: the URL the *browser* uses to reach the API.
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://localhost:8000}
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 6s
+      retries: 5
+      start_period: 20s
+
+  # Optional local database (profile `localdb`). Not used unless you start that profile AND point MONGODB_URI at it.
+  mongodb:
+    profiles: ["localdb"]
+    image: mongodb/mongodb-atlas-local:latest
+    restart: unless-stopped
+    hostname: mongodb
+    volumes:
+      - mongo_data:/data/db
+      - mongo_config:/data/configdb
+    ports:
+      - "127.0.0.1:27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+volumes:
+  mongo_data:
+  mongo_config:
+  hf_cache:
